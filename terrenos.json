@@ -17,7 +17,7 @@
       "zona_confirmada": false,
       "sector": { "es": "[POR CONFIRMAR]", "en": "[TO BE CONFIRMED]" },
       "superficie_m2": 2400,
-      "precio": { "es": "[POR CONFIRMAR]", "en": "[TO BE CONFIRMED]" },
+      "precio": { "es": "$500.000.000", "en": "CLP $500,000,000" },
       "foto": "",
       "foto_alt": { "es": "[POR CONFIRMAR: descripción de la foto del terreno]", "en": "[TO BE CONFIRMED: description of the plot photo]" },
       "rio": { "estado": "pendiente", "es": "[POR CONFIRMAR]", "en": "[TO BE CONFIRMED]" },
