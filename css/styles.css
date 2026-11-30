@@ -415,6 +415,12 @@ mark.pc { background: var(--pendiente); color: var(--tinta); padding: 0 .3em; bo
 .vender { display: grid; grid-template-columns: 1fr; gap: 40px; }
 .vender__texto p { color: #D7D9C4; max-width: 46ch; }
 .vender__texto .boton { margin-top: 8px; }
+/* Bloque 9.5: lo que hacemos con el terreno de un propietario */
+.pasos-vender { list-style: none; margin: 26px 0 28px; padding: 0; display: grid; gap: 18px; max-width: 46ch; }
+.pasos-vender li { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: start; }
+.pasos-vender__num { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--petroleo-claro); color: var(--petroleo-claro); font-family: var(--f-titulo); font-weight: 700; font-size: 1.05rem; }
+.pasos-vender h3 { font-size: 1.12rem; letter-spacing: -.01em; margin: 7px 0 .25em; color: var(--crema); }
+.pasos-vender p { margin: 0; font-size: .97rem; }
 /* El formulario va como una ficha clara, para que sea fácil de leer y completar */
 .formulario { background: var(--crema); color: var(--tinta); border-radius: var(--radio); padding: 26px 20px; }
 .campo-fila { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
