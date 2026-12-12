@@ -13,12 +13,12 @@
   "terrenos": [
     {
       "id": "terreno-1",
-      "nombre": { "es": "Terreno 1", "en": "Plot 1" },
+      "nombre": { "es": "Terreno a orilla de río", "en": "Riverside plot" },
       "zona": "alcohuaz",
       "zona_confirmada": false,
       "sector": { "es": "[POR CONFIRMAR]", "en": "[TO BE CONFIRMED]" },
       "superficie_m2": 2400,
-      "precio": { "es": "$500.000.000", "en": "CLP $500,000,000" },
+      "precio": { "es": "UF 12.041", "en": "UF 12,041" },
       "fotos": [
         { "archivo": "terreno-1-1", "alt": { "es": "Domo blanco junto a una piscina, con los cerros del valle al fondo", "en": "White dome next to a pool, with the valley's hills behind" } },
         { "archivo": "terreno-1-2", "alt": { "es": "Interior de un domo con cama, estufa a leña y estructura de madera", "en": "Inside a dome: bed, wood stove and timber frame" } },
@@ -29,15 +29,15 @@
         { "archivo": "terreno-1-7", "alt": { "es": "Entrada de madera de una construcción, con su pasillo interior", "en": "Wooden entrance of a building and its hallway" } },
         { "archivo": "terreno-1-8", "alt": { "es": "Interior de un domo de madera con cama y ventanas triangulares", "en": "Inside a timber dome with a bed and triangular windows" } }
       ],
-      "rio": { "estado": "pendiente", "es": "[POR CONFIRMAR]", "en": "[TO BE CONFIRMED]" },
+      "rio": { "estado": "ok", "es": "Sí, con acceso a la orilla del río", "en": "Yes, with access to the riverbank" },
       "agua_riego": { "estado": "pendiente", "es": "[POR CONFIRMAR: minutos de turno y cada cuántos días]", "en": "[TO BE CONFIRMED: irrigation turn, minutes and how often]" },
       "rol_propio": { "estado": "ok", "es": "Sí, tiene rol propio", "en": "Yes, it has its own rol (property tax ID)" },
-      "riesgos": { "estado": "pendiente", "es": "Inundación, derrumbe y aluvión: [POR CONFIRMAR]", "en": "Flooding, landslide and mudflow: [TO BE CONFIRMED]" },
-      "acceso": { "estado": "pendiente", "es": "[POR CONFIRMAR]", "en": "[TO BE CONFIRMED]" },
-      "luz": { "estado": "pendiente", "es": "[POR CONFIRMAR]", "en": "[TO BE CONFIRMED]" },
+      "riesgos": { "estado": "ok", "es": "Sin riesgo de inundación, derrumbe ni aluvión", "en": "No risk of flooding, landslide or mudflow" },
+      "acceso": { "estado": "ok", "es": "Expedito, a orilla de calle", "en": "Easy, right on the road" },
+      "luz": { "estado": "ok", "es": "Sí, tiene luz", "en": "Yes, it has power" },
       "descripcion": {
-        "es": "Terreno de 2.400 m² con rol propio. [POR CONFIRMAR: descripción breve del terreno, vista, entorno]",
-        "en": "A 2,400 m² plot with its own rol (property tax ID). [TO BE CONFIRMED: short description, views, surroundings]"
+        "es": "Terreno de 2.400 m² con rol propio, a orilla de río, con luz y acceso expedito. [POR CONFIRMAR: descripción breve del terreno, vista, entorno]",
+        "en": "A 2,400 m² riverside plot with its own rol (property tax ID), power and easy access. [TO BE CONFIRMED: short description, views, surroundings]"
       }
     },
     {
