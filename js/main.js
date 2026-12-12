@@ -34,6 +34,10 @@ const TXT = {
     fotoPendiente: "Foto pendiente",
     fotoPendienteDet: "Vista general del terreno, con su entorno.",
     verFicha: "Ver ficha completa",
+    fotoAnt: "Foto anterior",
+    fotoSig: "Foto siguiente",
+    ampliar: "Ver fotos en grande",
+    fotosDe: n => `Fotos del ${n}`,
     cerrar: "Cerrar",
     sinDato: "[POR CONFIRMAR]",
     abrirMenu: "Abrir menú",
@@ -63,6 +67,10 @@ const TXT = {
     fotoPendiente: "Photo pending",
     fotoPendienteDet: "General view of the plot and its surroundings.",
     verFicha: "See full details",
+    fotoAnt: "Previous photo",
+    fotoSig: "Next photo",
+    ampliar: "View photos full size",
+    fotosDe: n => `Photos of ${n}`,
     cerrar: "Close",
     sinDato: "[TO BE CONFIRMED]",
     abrirMenu: "Open menu",
@@ -114,14 +122,124 @@ function zonaTexto(terreno) {
   return s;
 }
 
+// Lista de fotos de un terreno: usa "fotos" si existe; si no, la foto única antigua
+function fotosDe(terreno) {
+  if (Array.isArray(terreno.fotos) && terreno.fotos.length) return terreno.fotos;
+  return terreno.foto ? [{ archivo: terreno.foto, alt: terreno.foto_alt }] : [];
+}
+
+function imagen(f, sizes, cargar = "lazy") {
+  const base = `${RAIZ}img/${f.archivo}`;
+  return `<img src="${base}-800.webp" srcset="${base}-800.webp 800w, ${base}-1600.webp 1600w" sizes="${sizes}"
+    width="800" height="1067" loading="${cargar}" decoding="async" alt="${escapar(t(f.alt) || "")}">`;
+}
+
 function foto(terreno, sizes) {
-  if (!terreno.foto) {
+  const fotos = fotosDe(terreno);
+  if (!fotos.length) {
     return `<div class="foto-pendiente" role="img" aria-label="${escapar(TXT.fotoPendiente)}">
       ${icono("i-foto")}<strong>${TXT.fotoPendiente}</strong><span>${TXT.fotoPendienteDet}</span></div>`;
   }
-  const base = `${RAIZ}img/${terreno.foto}`;
-  return `<img src="${base}-800.webp" srcset="${base}-800.webp 800w, ${base}-1600.webp 1600w" sizes="${sizes}"
-    width="800" height="600" loading="lazy" decoding="async" alt="${escapar(t(terreno.foto_alt))}">`;
+  return imagen(fotos[0], sizes);
+}
+
+// Galería de la ficha: se desliza con el dedo o con las flechas; la lupa abre el visor en grande
+function galeria(terreno, sizes) {
+  const fotos = fotosDe(terreno);
+  if (fotos.length < 2) return foto(terreno, sizes);
+  const nombre = t(terreno.nombre);
+  return `<div class="galeria" data-terreno="${escapar(terreno.id)}">
+    <div class="galeria__pista" tabindex="0" role="group" aria-label="${escapar(TXT.fotosDe(nombre))}">
+      ${fotos.map((f, i) => `<button type="button" class="galeria__foto" data-i="${i}" aria-label="${escapar(TXT.ampliar)} (${i + 1}/${fotos.length})">${imagen(f, sizes, i === 0 ? "eager" : "lazy")}</button>`).join("")}
+    </div>
+    <button type="button" class="galeria__flecha galeria__flecha--ant" data-paso="-1" aria-label="${TXT.fotoAnt}">${icono("i-flecha")}</button>
+    <button type="button" class="galeria__flecha galeria__flecha--sig" data-paso="1" aria-label="${TXT.fotoSig}">${icono("i-flecha")}</button>
+    <span class="galeria__conteo" aria-hidden="true">1 / ${fotos.length}</span>
+  </div>`;
+}
+
+function indiceVisible(pista) {
+  return Math.round(pista.scrollLeft / pista.clientWidth);
+}
+
+function irAFoto(pista, i, suave = true) {
+  const total = pista.children.length;
+  const destino = Math.max(0, Math.min(total - 1, i));
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  pista.scrollTo({ left: destino * pista.clientWidth, behavior: suave && !quieto ? "smooth" : "auto" });
+}
+
+function actualizarConteo(pista) {
+  const caja = pista.parentElement;
+  const total = pista.children.length;
+  const i = indiceVisible(pista);
+  const conteo = $(".galeria__conteo, .visor__conteo", caja);
+  if (conteo) conteo.textContent = `${i + 1} / ${total}`;
+  const ant = $("[data-paso='-1']", caja), sig = $("[data-paso='1']", caja);
+  if (ant) ant.disabled = i <= 0;
+  if (sig) sig.disabled = i >= total - 1;
+}
+
+// Visor a pantalla completa (un solo <dialog> para toda la página)
+function abrirVisor(terreno, inicio) {
+  let visor = $("#visor-fotos");
+  if (!visor) {
+    visor = document.createElement("dialog");
+    visor.id = "visor-fotos";
+    visor.className = "visor";
+    document.body.appendChild(visor);
+    visor.addEventListener("click", e => { if (e.target === visor) visor.close(); });
+    visor.addEventListener("close", () => { visor.innerHTML = ""; });
+  }
+  const fotos = fotosDe(terreno);
+  visor.setAttribute("aria-label", TXT.fotosDe(t(terreno.nombre)));
+  visor.innerHTML = `
+    <div class="visor__caja">
+      <div class="visor__pista galeria__pista" tabindex="0">
+        ${fotos.map(f => `<figure class="visor__foto">${imagen(f, "100vw")}<figcaption>${escapar(t(f.alt) || "")}</figcaption></figure>`).join("")}
+      </div>
+      <button type="button" class="galeria__flecha galeria__flecha--ant" data-paso="-1" aria-label="${TXT.fotoAnt}">${icono("i-flecha")}</button>
+      <button type="button" class="galeria__flecha galeria__flecha--sig" data-paso="1" aria-label="${TXT.fotoSig}">${icono("i-flecha")}</button>
+      <span class="visor__conteo" aria-hidden="true">${inicio + 1} / ${fotos.length}</span>
+      <button type="button" class="visor__cerrar" aria-label="${TXT.cerrar}">${icono("i-x")}</button>
+    </div>`;
+  visor.showModal();
+  const pista = $(".visor__pista", visor);
+  irAFoto(pista, inicio, false);
+  actualizarConteo(pista);
+  pista.focus();
+  $(".visor__cerrar", visor).addEventListener("click", () => visor.close());
+}
+
+function activarGalerias() {
+  document.addEventListener("click", e => {
+    const flecha = e.target.closest(".galeria__flecha");
+    if (flecha) {
+      const pista = $(".galeria__pista", flecha.parentElement);
+      irAFoto(pista, indiceVisible(pista) + Number(flecha.dataset.paso));
+      return;
+    }
+    const miniatura = e.target.closest(".galeria__foto");
+    if (miniatura) {
+      const terreno = TERRENOS.find(x => x.id === miniatura.closest(".galeria").dataset.terreno);
+      if (terreno) abrirVisor(terreno, Number(miniatura.dataset.i));
+    }
+  });
+  // El scroll no "sube" por la página: se escucha en fase de captura
+  let espera;
+  document.addEventListener("scroll", e => {
+    if (!e.target.classList || !e.target.classList.contains("galeria__pista")) return;
+    clearTimeout(espera);
+    espera = setTimeout(() => actualizarConteo(e.target), 60);
+  }, true);
+  document.addEventListener("keydown", e => {
+    const pista = document.activeElement;
+    if (!pista || !pista.classList || !pista.classList.contains("galeria__pista")) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      irAFoto(pista, indiceVisible(pista) + (e.key === "ArrowRight" ? 1 : -1));
+    }
+  });
 }
 
 /* ---------- WhatsApp en enlaces con data-wa ---------- */
@@ -180,7 +298,7 @@ function carnet(terreno) {
   }).join("");
 
   return `<article class="carnet aparecer" id="${escapar(terreno.id)}" tabindex="-1" aria-labelledby="${escapar(terreno.id)}-nombre">
-    <div class="carnet__foto">${foto(terreno, "(min-width: 1060px) 380px, (min-width: 700px) 50vw, 100vw")}</div>
+    <div class="carnet__foto${fotosDe(terreno).length ? " carnet__foto--real" : ""}">${galeria(terreno, "(min-width: 1060px) 380px, (min-width: 700px) 50vw, 100vw")}</div>
     <div class="carnet__cuerpo">
       <p class="carnet__tipo">${TXT.tipo}</p>
       <h3 id="${escapar(terreno.id)}-nombre">${escapar(nombre)}</h3>
@@ -219,6 +337,7 @@ function pintarTerrenos() {
   const visibles = filtrar();
   lista.innerHTML = visibles.length ? visibles.map(carnet).join("") : `<p class="vacio">${TXT.vacio}</p>`;
   $$(".aparecer", lista).forEach(observar);
+  $$(".galeria__pista", lista).forEach(actualizarConteo);
   $("#conteo").textContent = TXT.conteo(visibles.length, TERRENOS.length);
 }
 
@@ -506,6 +625,7 @@ activarEnlacesWhatsApp();
 activarMenu();
 activarFlotante();
 activarFormulario();
+activarGalerias();
 $$(".aparecer").forEach(observar);
 const anio = $("#anio");
 if (anio) anio.textContent = new Date().getFullYear();

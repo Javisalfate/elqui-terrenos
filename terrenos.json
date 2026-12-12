@@ -7,7 +7,8 @@
     "zona_confirmada: true si la zona es real; false si es solo de ejemplo.",
     "superficie_m2: solo el número, sin puntos (ej: 2400). Si no se sabe, escribe null.",
     "estado (en rio, agua_riego, rol_propio, riesgos, acceso, luz): 'ok' = revisado y bien (verde), 'atencion' = revisado y hay que tenerlo en cuenta (terracota), 'no' = no tiene (gris), 'pendiente' = falta revisar (amarillo).",
-    "foto: nombre base del archivo en la carpeta img, sin tamaño ni extensión (ej: 'terreno-1' usa img/terreno-1-800.webp e img/terreno-1-1600.webp). Si no hay foto, deja \"\"."
+    "foto: nombre base del archivo en la carpeta img, sin tamaño ni extensión (ej: 'terreno-1' usa img/terreno-1-800.webp e img/terreno-1-1600.webp). Si no hay foto, deja \"\".",
+    "fotos: lista de fotos del terreno, en orden (la primera es la principal). Cada una tiene archivo (nombre base en img, sin tamaño ni extensión) y alt (qué se ve en la foto, en es y en). Si un terreno tiene fotos, se usan estas en vez de foto y foto_alt."
   ],
   "terrenos": [
     {
@@ -18,8 +19,16 @@
       "sector": { "es": "[POR CONFIRMAR]", "en": "[TO BE CONFIRMED]" },
       "superficie_m2": 2400,
       "precio": { "es": "$500.000.000", "en": "CLP $500,000,000" },
-      "foto": "",
-      "foto_alt": { "es": "[POR CONFIRMAR: descripción de la foto del terreno]", "en": "[TO BE CONFIRMED: description of the plot photo]" },
+      "fotos": [
+        { "archivo": "terreno-1-1", "alt": { "es": "Domo blanco junto a una piscina, con los cerros del valle al fondo", "en": "White dome next to a pool, with the valley's hills behind" } },
+        { "archivo": "terreno-1-2", "alt": { "es": "Interior de un domo con cama, estufa a leña y estructura de madera", "en": "Inside a dome: bed, wood stove and timber frame" } },
+        { "archivo": "terreno-1-3", "alt": { "es": "Domo blanco entre árboles, con un cerro detrás", "en": "White dome among trees, with a hill behind" } },
+        { "archivo": "terreno-1-4", "alt": { "es": "Camino interior de tierra entre álamos", "en": "Dirt track through the property, lined with poplars" } },
+        { "archivo": "terreno-1-5", "alt": { "es": "Pasto y árboles con vista a los cerros", "en": "Grass and trees looking out to the hills" } },
+        { "archivo": "terreno-1-6", "alt": { "es": "Piscina rodeada de pasto y árboles", "en": "Pool surrounded by grass and trees" } },
+        { "archivo": "terreno-1-7", "alt": { "es": "Entrada de madera de una construcción, con su pasillo interior", "en": "Wooden entrance of a building and its hallway" } },
+        { "archivo": "terreno-1-8", "alt": { "es": "Interior de un domo de madera con cama y ventanas triangulares", "en": "Inside a timber dome with a bed and triangular windows" } }
+      ],
       "rio": { "estado": "pendiente", "es": "[POR CONFIRMAR]", "en": "[TO BE CONFIRMED]" },
       "agua_riego": { "estado": "pendiente", "es": "[POR CONFIRMAR: minutos de turno y cada cuántos días]", "en": "[TO BE CONFIRMED: irrigation turn, minutes and how often]" },
       "rol_propio": { "estado": "ok", "es": "Sí, tiene rol propio", "en": "Yes, it has its own rol (property tax ID)" },
