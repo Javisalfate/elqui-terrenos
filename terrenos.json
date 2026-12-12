@@ -18,7 +18,7 @@
       "zona_confirmada": false,
       "sector": { "es": "[POR CONFIRMAR]", "en": "[TO BE CONFIRMED]" },
       "superficie_m2": 2400,
-      "precio": { "es": "UF 12.041", "en": "UF 12,041" },
+      "precio": { "es": "UF 13.000", "en": "UF 13,000" },
       "fotos": [
         { "archivo": "terreno-1-1", "alt": { "es": "Domo blanco junto a una piscina, con los cerros del valle al fondo", "en": "White dome next to a pool, with the valley's hills behind" } },
         { "archivo": "terreno-1-2", "alt": { "es": "Interior de un domo con cama, estufa a leña y estructura de madera", "en": "Inside a dome: bed, wood stove and timber frame" } },
