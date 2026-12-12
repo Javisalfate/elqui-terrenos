@@ -8,7 +8,7 @@ const CONFIG = {
   // Número de WhatsApp de Guillermo, solo números y con código de país.
   // Ejemplo de formato: "56912345678". Mientras esté vacío, WhatsApp
   // se abre y la persona elige a quién enviar el mensaje.
-  whatsapp: "" // [POR CONFIRMAR]
+  whatsapp: "56961580539"
 };
 
 const IDIOMA = document.documentElement.lang.toLowerCase().startsWith("en") ? "en" : "es";
